@@ -19,7 +19,6 @@ public class EmailService {
     @Autowired
     private EmailVerificationRepository emailVerificationRepository;
 
-    /** Sends a 6-digit OTP for email verification (registration flow) */
     @Transactional
     public void sendVerificationEmail(String email) {
         try {
@@ -50,7 +49,6 @@ public class EmailService {
         }
     }
 
-    /** Validates the OTP entered by the user */
     public void validateVerificationEmail(String emailId, String otp) {
         EmailVerification ev = emailVerificationRepository.findByEmailId(emailId)
                 .orElseThrow(() -> new RuntimeException("No verification record found for this email."));
@@ -62,17 +60,13 @@ public class EmailService {
         emailVerificationRepository.save(ev);
     }
 
-    /** Checks if the email has been verified */
     public boolean isEmailVerified(String email) {
         return emailVerificationRepository.findByEmailId(email)
                 .map(EmailVerification::isVerified)
                 .orElse(false);
     }
 
-    /**
-     * Sends a temporary OTP password when owner/manager creates an account for someone.
-     * Returns the OTP so the caller can encode it as the user's initial password.
-     */
+
     @Transactional
     public String sendAccountCreationOtp(String email, String recipientName) {
         try {
@@ -97,7 +91,6 @@ public class EmailService {
         }
     }
 
-    /** Sends a password reset OTP */
     @Transactional
     public void sendPasswordResetOtp(String email) {
         try {

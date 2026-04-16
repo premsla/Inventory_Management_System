@@ -51,11 +51,17 @@ public class BranchInventoryService {
         if (inventory.getId() != null) {
             if (isExplicitEdit) {
                 logger.info("Explicit Edit (ID: {}). Setting quantity to {}", inventory.getId(), dto.getQuantity());
-                inventory.setQuantity(dto.getQuantity()); // SET for edits
-                auditService.log("STOCK_UPDATED", "BranchInventory", "Edited " + name + " to " + dto.getQuantity(), inventory.getId());
+                inventory.setQuantity(dto.getQuantity());
+                if (dto.getUnit() != null && !dto.getUnit().isBlank()) {
+                    inventory.setUnit(dto.getUnit());
+                }
+                if (dto.getThreshold() != null) {
+                    inventory.setThreshold(dto.getThreshold());
+                }
+                auditService.log("STOCK_UPDATED", "BranchInventory", "Edited " + name + " to " + dto.getQuantity() + " " + dto.getUnit(), inventory.getId());
             } else {
                 logger.info("Name-based Merge (Name: {}). Adding {} to existing {}", name, dto.getQuantity(), inventory.getQuantity());
-                inventory.setQuantity(inventory.getQuantity() + dto.getQuantity()); // INCREMENT for duplicates
+                inventory.setQuantity(inventory.getQuantity() + dto.getQuantity());
                 auditService.log("STOCK_UPDATED", "BranchInventory", "Merged " + name + " added " + dto.getQuantity(), inventory.getId());
             }
         } else {
@@ -65,7 +71,6 @@ public class BranchInventoryService {
             inventory.setPricePerUnit(dto.getPricePerUnit());
             inventory.setThreshold(dto.getThreshold());
             inventory.setUnit(dto.getUnit());
-            inventory.setUnit(dto.getUnit());
         }
 
         inventory.setIngredientName(name);
@@ -74,8 +79,6 @@ public class BranchInventoryService {
         }
         inventory.setBatchNumber(dto.getBatchNumber());
         inventory.setExpiryDate(dto.getExpiryDate());
-        // IMPORTANT: Orders only deduct from rows with status="ACTIVE".
-        // If the frontend doesn't send status, default to ACTIVE so stock stays usable.
         inventory.setStatus(dto.getStatus() == null || dto.getStatus().isBlank() ? "ACTIVE" : dto.getStatus());
 
         boolean isNew = (inventory.getId() == null);
@@ -95,7 +98,7 @@ public class BranchInventoryService {
         return branchInventoryRepository.findByBranchId(branchId);
     }
 
-    /** Sum of ingredient quantities across every branch belonging to the business. */
+
     public double getTotalQuantityAcrossBranches(Long businessId) {
         return branchInventoryRepository.findByBranch_Business_Id(businessId).stream()
                 .mapToDouble(bi -> Objects.requireNonNullElse(bi.getQuantity(), 0.0))
