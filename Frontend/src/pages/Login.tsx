@@ -10,7 +10,6 @@ export default function Login() {
   const [loginStep, setLoginStep] = useState<LoginStep>("login");
 
   // Login fields
-  const [role, setRole] = useState("manager");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -48,12 +47,7 @@ export default function Login() {
         throw new Error("Invalid login response");
       }
 
-      const selectedRole = role.toUpperCase();
       const userRole = (user.role || "").toUpperCase();
-      if (selectedRole !== userRole) {
-        throw new Error(`Login role mismatch. Selected ${selectedRole}, account is ${userRole || "UNKNOWN"}.`);
-      }
-
       const auth = btoa(`${email}:${password}`);
       localStorage.setItem("user", JSON.stringify({ ...user, auth, token }));
 
@@ -179,20 +173,6 @@ export default function Login() {
                   </div>
                   {successMsg && <div className="mb-4 p-3 bg-green-50 text-green-700 text-xs rounded-lg font-semibold">{successMsg}</div>}
                   <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="space-y-2">
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant px-1">Access Role</label>
-                      <div className="relative">
-                        <select value={role} onChange={e => setRole(e.target.value)}
-                          className="w-full appearance-none bg-surface-container-low border-none focus:ring-0 focus:border-primary px-4 py-3.5 rounded-lg text-on-surface text-sm transition-all cursor-pointer outline-none">
-                          <option value="owner">Owner</option>
-                          <option value="manager">Manager</option>
-                          <option value="staff">Staff</option>
-                        </select>
-                        <div className="absolute inset-y-0 right-3 flex items-center pointer-events-none text-on-surface-variant">
-                          <span className="material-symbols-outlined text-xl">expand_more</span>
-                        </div>
-                      </div>
-                    </div>
                     <div className="space-y-2">
                       <label className="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant px-1">Email Address</label>
                       <input type="email" value={email} onChange={e => setEmail(e.target.value)} required

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+﻿﻿﻿import { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 const API_BASE = "http://localhost:8080/Inventa/api";
@@ -684,7 +684,7 @@ export default function ManagerDashboard() {
                     value={newUnit} onChange={e => setNewUnit(e.target.value)}
                     className="w-full bg-[#eff1f3] border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#c5fe3c] outline-none"
                   >
-                    {["kg", "g", "L", "mL", "units", "pcs", "boxes"].map(u => <option key={u}>{u}</option>)}
+                    {["kg", "g", "liter", "ml", "pcs"].map(u => <option key={u}>{u}</option>)}
                   </select>
                 </div>
               </div>
@@ -1064,7 +1064,7 @@ export default function ManagerDashboard() {
               <div className="flex gap-4 mb-8">
                 {[
                   { label: "Total Items", value: inventory.length, icon: "inventory_2", color: "text-[#496400]", bg: "bg-[#496400]/10" },
-                  { label: "Inventory Value", value: `â‚¹${totalInventoryValue.toLocaleString()}`, icon: "payments", color: "text-[#5d5f00]", bg: "bg-[#5d5f00]/10" },
+                  { label: "Inventory Value", value: `\u20B9${totalInventoryValue.toLocaleString()}`, icon: "payments", color: "text-[#5d5f00]", bg: "bg-[#5d5f00]/10" },
                   { label: "Low / Critical", value: inventory.filter(i => stockLevel(i.quantity, i.threshold) !== "ok").length, icon: "warning", color: "text-[#b02500]", bg: "bg-[#b02500]/10" },
                 ].map(s => (
                   <div key={s.label} className="flex-1 bg-white rounded-xl p-5 flex items-center gap-4 shadow-sm border border-black/5">
@@ -1144,7 +1144,7 @@ export default function ManagerDashboard() {
                             <div className="flex items-center gap-1.5">
                               <p className={`text-sm font-black ${level === "critical" ? "text-[#dc2626]" : "text-[#2563eb]"
                                 }`}>
-                                {item.quantity} Units
+                                {item.quantity} {item.unit || "units"}
                               </p>
                               <span className={`material-symbols-outlined text-sm font-bold ${level === "critical" ? "text-[#dc2626]" : "text-[#2563eb]"
                                 }`}>
@@ -2010,7 +2010,7 @@ export default function ManagerDashboard() {
                     <div className="text-sm font-semibold truncate">{ing.ingredientName}</div>
                     <input type="number" value={ing.quantity} onChange={e => updateRecipeIngredient(idx, "quantity", Number(e.target.value))} className="bg-white border border-black/10 rounded-lg px-2 py-1.5 text-sm outline-none" />
                     <select value={ing.unit} onChange={e => updateRecipeIngredient(idx, "unit", e.target.value)} className="bg-white border border-black/10 rounded-lg px-2 py-1.5 text-sm outline-none">
-                      <option>kg</option><option>g</option><option>L</option><option>mL</option><option>units</option><option>pcs</option><option>boxes</option>
+                      <option>kg</option><option>g</option><option>liter</option><option>ml</option><option>pcs</option>
                     </select>
                     <button type="button" onClick={() => removeRecipeIngredient(idx)} className="p-1 text-error hover:bg-red-50 rounded-md">
                       <span className="material-symbols-outlined text-[18px]">delete</span>

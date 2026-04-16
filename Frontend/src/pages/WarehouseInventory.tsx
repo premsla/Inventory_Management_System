@@ -31,7 +31,7 @@ export default function WarehouseInventory() {
   const [formPricePerUnit, setFormPricePerUnit] = useState(0);
   const [formBatch, setFormBatch] = useState("");
   const [formExpiry, setFormExpiry] = useState("");
-  const [formUnit, setFormUnit] = useState("units");
+  const [formUnit, setFormUnit] = useState("kg");
   const [formThreshold, setFormThreshold] = useState(10);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -420,7 +420,7 @@ export default function WarehouseInventory() {
                       <td className="px-6 py-8">
                         <div className="flex items-center gap-2">
                           <p className={`text-[1.1rem] font-bold ${isCritical || isExpired ? "text-[#b02500]" : "text-blue-600"}`}>
-                            {item.quantity.toLocaleString()} Units
+                            {item.quantity.toLocaleString()} {item.unit || "units"}
                           </p>
                           <span className={`material-symbols-outlined text-lg font-black ${isLow || isExpired ? "text-error" : "text-[#496400] text-opacity-80"}`}>
                             {isLow || isExpired ? "trending_down" : "trending_up"}
@@ -564,10 +564,13 @@ export default function WarehouseInventory() {
                         onChange={(e) => setFormUnit(e.target.value)}
                         className="w-full bg-[#eff1f3] px-6 py-5 rounded-2xl font-bold text-base text-[#0c0f10] border-none focus:ring-4 focus:ring-[#c5fe3c]/50 transition-all outline-none uppercase appearance-none"
                       >
-                        <option value="units">Units</option>
                         <option value="kg">kg</option>
-                        <option value="litres">ltr</option>
-                        <option value="packs">pcs</option>
+                        <option value="g">g</option>
+                        <option value="liter">liter</option>
+                        <option value="ml">ml</option>
+                        <option value="pcs">pcs</option>
+                        <option value="pieces">pieces</option>
+                        <option value="pack">pack</option>
                       </select>
                       <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-[#abadaf] pointer-events-none">expand_more</span>
                     </div>
